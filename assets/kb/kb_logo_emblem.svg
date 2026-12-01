@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <rect width="80" height="80" fill="#0c0a08"/>
+  <!-- Rising Crimson Sun Circle -->
+  <circle cx="40" cy="40" r="24" fill="#c8100c"/>
+  <!-- Diagonal Yellow Slash Accent -->
+  <polygon points="0,68 68,0 78,0 10,68" fill="#fff000" opacity="0.22"/>
+  <!-- Gleaming Katana Blade slicing diagonally -->
+  <polygon points="10,66 52,24 58,28 16,70" fill="#ffffff" stroke="#0c0a08" stroke-width="2"/>
+  <polygon points="14,68 54,28 57,30 18,70" fill="#d0d4dc"/>
+  <!-- Golden Tsuba (Guard) -->
+  <line x1="46" y1="20" x2="60" y2="34" stroke="#fff000" stroke-width="5" stroke-linecap="square"/>
+  <line x1="46" y1="20" x2="60" y2="34" stroke="#0c0a08" stroke-width="1.5"/>
+  <!-- Black Wrapped Hilt (Tsuka) with Yellow Diamonds -->
+  <polygon points="52,22 69,5 75,11 58,28" fill="#0c0a08" stroke="#fff000" stroke-width="1.5"/>
+  <polygon points="57,19 61,15 64,18 60,22" fill="#fff000"/>
+  <polygon points="63,13 67,9 70,12 66,16" fill="#fff000"/>
+  <!-- Sharp Gold Corner Accent -->
+  <rect x="2" y="2" width="76" height="76" fill="none" stroke="#fff000" stroke-width="3"/>
+</svg>
