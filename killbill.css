@@ -1,0 +1,1298 @@
+/* =========================================================================
+   KILL BILL · VOLUME 1 — AUTHENTIC BEHANCE WEBSITE THEME (killbill.css)
+   Matched directly to the user's reference screenshots:
+   1. Background: Deep blood-red/rust-orange top (#C83208 → #E06B00 → #F5B500)
+      melting smoothly into electric lemon-yellow (#FFF000) with subtle film grain.
+   2. Right Edge: Angled ~86° black double-stripe + GIANT vertical KILL BILL
+      watermark with red-to-orange-to-yellow vertical gradient.
+   3. Top Nav Bar: Bright flat lemon-yellow (#FFF000) bar, black condensed links,
+      crimson-red active text + crisp 4px crimson top bar (no pill boxes).
+   4. Headings: Heavy blocky uppercase (Anton / Oswald) with the iconic
+      KILL BILL horizontal katana-blade razor slice straight through the letters,
+      in blood-red (#C80808) or distressed ink-black (#14110C).
+   5. Content Surfaces: Manila folder bezel (#DFDAC6) + crisp ivory paper (#FDFBF2)
+      with sharp 0px corners, thin dossier hairlines (#ACA58F), angled folder tabs,
+      and jet-black (#000000) panoramic hero frames.
+   Strictly scoped to body[data-theme="killbill"] — ZERO impact on EMO theme.
+   ========================================================================= */
+
+.kb-slash-fx {
+  display: none;
+}
+
+/* =========================================================================
+   THEME TOKENS
+   ========================================================================= */
+body[data-theme="killbill"] {
+  --bg-black: #fff000;
+  --card-bg: #fdfbf2;
+  --surface: #ece7d5;
+  --surface-alt: #dfdac6;
+  --hot-pink: #c8100c;
+  --neon-pink: #e01812;
+  --baby-pink: #5b5342;
+  --muted-pink: #7c7461;
+  --border-dark: #bfb8a2;
+  --white: #181612;
+  --kb-yellow: #fff000;
+  --kb-amber: #f2aa00;
+  --kb-rust: #c83208;
+  --kb-red: #c8100c;
+  --kb-black: #0c0a08;
+  --kb-manila: #dfdac6;
+  --kb-ivory: #fdfbf2;
+  --font-title: 'Anton', 'Oswald', Impact, sans-serif;
+  --font-display: 'Oswald', 'Golos Text', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  background: linear-gradient(
+    180deg,
+    #c9360a 0%,
+    #df6c00 13%,
+    #f2ae00 28%,
+    #ffe600 52%,
+    #fff200 100%
+  ) !important;
+  color: #181612;
+}
+
+/* Strictly sharp 0px corners everywhere (Behance Vol. 1 signature) */
+body[data-theme="killbill"] .card,
+body[data-theme="killbill"] .web-panel,
+body[data-theme="killbill"] .web-bank-card,
+body[data-theme="killbill"] .web-savings-card,
+body[data-theme="killbill"] .web-eco-card,
+body[data-theme="killbill"] .web-bento-card,
+body[data-theme="killbill"] .web-stat-box,
+body[data-theme="killbill"] .web-nav-link,
+body[data-theme="killbill"] .web-subtab,
+body[data-theme="killbill"] .web-user-pill,
+body[data-theme="killbill"] .web-messenger,
+body[data-theme="killbill"] .web-map-float-panel,
+body[data-theme="killbill"] .web-pd-photo,
+body[data-theme="killbill"] .web-assistant-shell,
+body[data-theme="killbill"] .launcher-card,
+body[data-theme="killbill"] .launcher-icon-badge,
+body[data-theme="killbill"] .launcher-swatch,
+body[data-theme="killbill"] .launcher-swatch span,
+body[data-theme="killbill"] .launcher-logo-img,
+body[data-theme="killbill"] .btn-pink,
+body[data-theme="killbill"] .btn-dark,
+body[data-theme="killbill"] .btn-danger,
+body[data-theme="killbill"] .pill-btn,
+body[data-theme="killbill"] .tag-pill,
+body[data-theme="killbill"] .chip,
+body[data-theme="killbill"] .segmented,
+body[data-theme="killbill"] .seg-btn,
+body[data-theme="killbill"] .search-box,
+body[data-theme="killbill"] .form-field,
+body[data-theme="killbill"] .product-card,
+body[data-theme="killbill"] .product-img-wrap,
+body[data-theme="killbill"] .pd-hero,
+body[data-theme="killbill"] .tariff-card,
+body[data-theme="killbill"] .qty-stepper,
+body[data-theme="killbill"] .accordion-menu,
+body[data-theme="killbill"] .acc-sub-btn,
+body[data-theme="killbill"] .filter-panel,
+body[data-theme="killbill"] .check-row,
+body[data-theme="killbill"] .day-pill,
+body[data-theme="killbill"] .eco-tile,
+body[data-theme="killbill"] .kawaii-icon,
+body[data-theme="killbill"] .emo-thumb,
+body[data-theme="killbill"] .tile-icon-badge,
+body[data-theme="killbill"] .side-btn,
+body[data-theme="killbill"] .modal-sheet,
+body[data-theme="killbill"] .toast,
+body[data-theme="killbill"] .msg-bubble,
+body[data-theme="killbill"] .web-logo img {
+  border-radius: 0 !important;
+}
+
+/* =========================================================================
+   KATANA SLASH TRANSITION OVERLAY & CUT-IN ANIMATION
+   ========================================================================= */
+body[data-theme="killbill"] .kb-slash-fx {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2000;
+  overflow: hidden;
+  opacity: 0;
+}
+
+body[data-theme="killbill"] .kb-slash-fx.active {
+  opacity: 1;
+}
+
+body[data-theme="killbill"] .kb-slash-fx.active::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  left: -30%;
+  width: 165%;
+  height: 5px;
+  background: linear-gradient(90deg, transparent 0%, #ffffff 30%, #fff000 55%, #c8100c 85%, transparent 100%);
+  box-shadow: 0 0 22px #ffffff, 0 0 40px #c8100c;
+  transform: rotate(-11deg) translateX(-100%);
+  animation: kbKatanaSlash 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+body[data-theme="killbill"] .kb-slash-fx.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(200, 16, 12, 0.14);
+  animation: kbFlashFade 0.34s ease-out forwards;
+}
+
+@keyframes kbKatanaSlash {
+  0%   { transform: translateY(34vh) rotate(-11deg) translateX(-90%); opacity: 1; }
+  65%  { transform: translateY(46vh) rotate(-11deg) translateX(25%); opacity: 1; }
+  100% { transform: translateY(52vh) rotate(-11deg) translateX(115%); opacity: 0; }
+}
+
+@keyframes kbFlashFade {
+  0%   { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+@keyframes kbPanelCutIn {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+body[data-theme="killbill"] .web-panel,
+body[data-theme="killbill"] .web-bento-card,
+body[data-theme="killbill"] .product-card {
+  animation: kbPanelCutIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================================================
+   EXACT REFERENCE BACKGROUND GRADIENT (RUST-RED → AMBER → LEMON YELLOW)
+   + DISTRESSED FILM GRAIN + ANGLED BLACK DOUBLE-STRIPE + GIANT VERTICAL KILL BILL
+   ========================================================================= */
+body[data-theme="killbill"] .mode-launcher,
+body[data-theme="killbill"] .web-app {
+  position: relative;
+  background-color: #fff000;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(186, 26, 8, 0.42) 0%, transparent 48%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(90, 28, 0, 0.025) 0px,
+      rgba(90, 28, 0, 0.025) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.02) 0px,
+      rgba(0, 0, 0, 0.02) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      180deg,
+      #c63308 0%,
+      #dd6700 12%,
+      #f2ae00 28%,
+      #ffe500 54%,
+      #fff200 100%
+    ) !important;
+}
+
+/* Signature ~86° Angled Black Double-Stripe on Right Edge (exact Behance Image 3) */
+body[data-theme="killbill"] .web-app::before,
+body[data-theme="killbill"] .mode-launcher::before {
+  content: '';
+  position: fixed;
+  top: -12vh;
+  right: 146px;
+  width: 24px;
+  height: 132vh;
+  background: linear-gradient(
+    90deg,
+    #0a0907 0px,
+    #0a0907 13px,
+    transparent 13px,
+    transparent 18px,
+    #0a0907 18px,
+    #0a0907 22px,
+    transparent 22px
+  );
+  transform: rotate(3.2deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* GIANT Rotated Vertical "EBANK" Background Typography (Red→Orange→Yellow gradient) */
+body[data-theme="killbill"] .web-app::after,
+body[data-theme="killbill"] .mode-launcher::after {
+  content: 'EBANK';
+  position: fixed;
+  right: -4px;
+  top: 44px;
+  writing-mode: vertical-rl;
+  font-family: 'Anton', 'Oswald', Impact, sans-serif;
+  font-size: 196px;
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: 0.04em;
+  background: linear-gradient(
+    180deg,
+    rgba(176, 16, 10, 0.88) 0%,
+    rgba(206, 62, 0, 0.65) 38%,
+    rgba(226, 168, 0, 0.48) 72%,
+    rgba(232, 206, 0, 0.34) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+body[data-theme="killbill"] .web-header,
+body[data-theme="killbill"] .web-main,
+body[data-theme="killbill"] .launcher-inner {
+  position: relative;
+  z-index: 5;
+}
+
+/* Top Thin Black/Crimson Trim */
+body[data-theme="killbill"] .web-checker-top,
+body[data-theme="killbill"] .checkerboard-strip {
+  height: 5px;
+  background-color: #0c0a08 !important;
+  background-image: linear-gradient(90deg, #0c0a08 0%, #0c0a08 75%, #c8100c 75%, #c8100c 100%) !important;
+  background-size: 100% 100% !important;
+}
+
+/* =========================================================================
+   SIGNATURE KILL BILL KATANA-SLICED DISPLAY HEADINGS (Images 1 & 2!)
+   Heavy blocky uppercase + crisp razor cut straight across the middle!
+   ========================================================================= */
+body[data-theme="killbill"] .web-h1,
+body[data-theme="killbill"] .launcher-brand-title,
+body[data-theme="killbill"] .web-logo-name,
+body[data-theme="killbill"] .page-title,
+body[data-theme="killbill"] .nav-title {
+  position: relative;
+  display: inline-block;
+  font-family: 'Anton', 'Oswald', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.02;
+  color: #c80808;
+  /* Distressed gritty ink depth + razor-sharp horizontal katana slice across 50%-54% */
+  background: linear-gradient(
+    180deg,
+    #b50606 0%,
+    #cf100c 47%,
+    rgba(255, 232, 0, 0.06) 49.5%,
+    rgba(255, 232, 0, 0.06) 53.5%,
+    #b50606 55.5%,
+    #8c0404 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.35));
+}
+
+body[data-theme="killbill"] .web-h1,
+body[data-theme="killbill"] .page-title {
+  font-size: 42px;
+  /* Distressed ink-black sliced heading (Image 2 style) for high contrast on amber/orange top */
+  background: linear-gradient(
+    180deg,
+    #1c160c 0%,
+    #0a0806 47%,
+    rgba(255, 232, 0, 0.08) 49.5%,
+    rgba(255, 232, 0, 0.08) 54%,
+    #141008 56%,
+    #000000 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(1px 1px 0 rgba(255, 230, 0, 0.35));
+}
+
+body[data-theme="killbill"] .page-title {
+  font-size: 26px;
+}
+
+body[data-theme="killbill"] .launcher-brand-title {
+  font-size: 62px;
+  letter-spacing: 0.04em;
+}
+
+body[data-theme="killbill"] .web-logo-name {
+  font-size: 28px;
+  /* Distressed dark ink variant like Image 2 on yellow header */
+  background: linear-gradient(
+    180deg,
+    #1c160c 0%,
+    #0a0806 47%,
+    rgba(255, 240, 0, 0.08) 49.5%,
+    rgba(255, 240, 0, 0.08) 54%,
+    #141008 56%,
+    #000000 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.25));
+}
+
+/* Subtitles in "UMA THURMAN / THE 4TH FILM BY QUENTIN TARANTINO" narrow style */
+body[data-theme="killbill"] .launcher-brand-sub,
+body[data-theme="killbill"] .launcher-step-label,
+body[data-theme="killbill"] .web-logo-tag,
+body[data-theme="killbill"] .web-breadcrumbs,
+body[data-theme="killbill"] .web-breadcrumbs button {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #18140c;
+}
+
+body[data-theme="killbill"] .web-breadcrumbs span:last-child {
+  color: #b80d09 !important;
+}
+
+/* Section Headings inside ivory/manila dossiers (like "LUCY LIU" in Image 3) */
+body[data-theme="killbill"] .section-heading {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #b81510;
+}
+
+/* =========================================================================
+   TOP NAVIGATION BAR — EXACT IMAGE 3 BRIGHT YELLOW BAR + RED TOP INDICATOR
+   ========================================================================= */
+body[data-theme="killbill"] .web-header {
+  height: 58px;
+  min-height: 58px;
+  background: #fff000;
+  border-bottom: 2px solid #0c0a08;
+  backdrop-filter: none;
+  padding: 0 28px;
+}
+
+body[data-theme="killbill"] .web-logo img {
+  border: 2px solid #0c0a08;
+  mix-blend-mode: normal;
+}
+
+body[data-theme="killbill"] .web-nav {
+  height: 100%;
+  gap: 2px;
+}
+
+body[data-theme="killbill"] .web-nav-link {
+  height: 100%;
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #14120c;
+  background: transparent;
+  border: none;
+  border-top: 4px solid transparent;
+  padding: 0 13px;
+}
+
+body[data-theme="killbill"] .web-nav-link:hover {
+  color: #c8100c;
+  background: rgba(0, 0, 0, 0.05);
+  border-top-color: #0c0a08;
+}
+
+/* Exact Image 3 active tab ("CAST&CREW"): crimson text + crimson top bar, NO black box */
+body[data-theme="killbill"] .web-nav-link.active {
+  background: transparent;
+  color: #c8100c;
+  border-top: 4px solid #c8100c;
+  box-shadow: none;
+}
+
+body[data-theme="killbill"] .web-nav-pill-count {
+  background: #c8100c;
+  color: #ffffff;
+  border-radius: 0 !important;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+body[data-theme="killbill"] .web-nav-link.active .web-nav-pill-count {
+  background: #0c0a08;
+  color: #fff000;
+}
+
+body[data-theme="killbill"] .web-user-pill {
+  background: transparent;
+  border: none;
+  color: #0c0a08;
+  padding: 2px 4px;
+}
+
+body[data-theme="killbill"] .web-user-pill:hover {
+  border: none;
+  opacity: 0.85;
+}
+
+body[data-theme="killbill"] .web-user-pill img {
+  border-color: #0c0a08;
+}
+
+body[data-theme="killbill"] .web-user-meta div:last-child {
+  color: #b81510 !important;
+  font-weight: 700;
+}
+
+/* =========================================================================
+   START PAGE LAUNCHER IN KILL BILL THEME
+   ========================================================================= */
+body[data-theme="killbill"] .launcher-logo-img {
+  border: 2px solid #0c0a08;
+  box-shadow: none;
+  mix-blend-mode: normal;
+}
+
+body[data-theme="killbill"] .launcher-card {
+  background: #fdfbf2;
+  border: 6px solid #dfdac6;
+  outline: 1.5px solid #0c0a08;
+  color: #181612;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+body[data-theme="killbill"] .launcher-card:hover {
+  transform: translateY(-3px);
+  border-color: #c8100c;
+  outline-color: #0c0a08;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+}
+
+body[data-theme="killbill"] .launcher-theme-card.active {
+  background: #0c0a08;
+  color: #fff000;
+  border: 6px solid #c8100c;
+  outline: 1.5px solid #0c0a08;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+body[data-theme="killbill"] .launcher-theme-card.active .launcher-card-desc {
+  color: #dfdac6;
+}
+
+body[data-theme="killbill"] .launcher-icon-badge {
+  background: #0c0a08;
+  border: 1.5px solid #0c0a08;
+  color: #fff000;
+}
+
+body[data-theme="killbill"] .launcher-card-title {
+  font-family: 'Anton', 'Oswald', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+body[data-theme="killbill"] .launcher-card-desc {
+  color: #3f3a2e;
+}
+
+body[data-theme="killbill"] .launcher-card-cta {
+  color: #c8100c;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 15px;
+}
+
+/* =========================================================================
+   TARANTINO DOSSIER & CINEMA FRAME PANELS (Kill Bill Vol. 1 Authentic Look)
+   ========================================================================= */
+body[data-theme="killbill"] .web-panel,
+body[data-theme="killbill"] .card {
+  position: relative;
+  background: #faf6e8;
+  border: 2px solid #0c0a08;
+  border-top: 5px solid #0c0a08;
+  outline: none;
+  color: #181612;
+  box-shadow:
+    inset 0 3px 0 #c8100c,
+    0 12px 28px rgba(0, 0, 0, 0.18);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  backdrop-filter: none;
+}
+
+/* Right-rail top Transfer panel styled as a sleek Jet-Black Cinema Action Panel */
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child {
+  background: #0c0a08;
+  border: 2px solid #0c0a08;
+  border-top: 5px solid #c8100c;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  color: #ffffff;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .section-heading {
+  color: #fff000;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .contact-item {
+  color: #dfdac6;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .contact-avatar {
+  border-color: #fff000;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .contact-plus {
+  background: #1c1914;
+  border-color: #fff000;
+  color: #fff000;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .segmented {
+  background: #1c1914;
+  border-color: #3a3428;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .seg-btn {
+  color: #bfb8a2;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .seg-btn.active {
+  background: #fff000;
+  color: #0c0a08;
+  border-top: none;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .form-field {
+  background: #181510;
+  border-color: #4a4232;
+  color: #ffffff;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .form-field::placeholder {
+  color: #9f9882;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .form-field:focus {
+  border-color: #fff000;
+}
+
+/* Clean dossier list rows inside Bills panel (no generic dark-mode boxes) */
+body[data-theme="killbill"] .web-rail-right > .web-panel:last-child > .row-between:not(:first-child) {
+  background: #f2ecda !important;
+  border: none !important;
+  border-left: 3px solid #c8100c !important;
+  border-bottom: 1px solid #d2cab2 !important;
+}
+
+/* Jet Black Panoramic Showcase Panels (Balance Hero, Featured Banner) */
+body[data-theme="killbill"] .web-panel-hero,
+body[data-theme="killbill"] .web-panel-zebra,
+body[data-theme="killbill"] .card-hero,
+body[data-theme="killbill"] .card-zebra {
+  background: #0c0a08 !important;
+  background-image: linear-gradient(135deg, #0a0907 0%, #181410 100%) !important;
+  border: 2px solid #0c0a08;
+  border-top: 5px solid #c8100c;
+  outline: none;
+  color: #ffffff !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+}
+
+body[data-theme="killbill"] .web-panel-hero .section-heading,
+body[data-theme="killbill"] .web-panel-zebra .section-heading,
+body[data-theme="killbill"] .card-hero .section-heading,
+body[data-theme="killbill"] .card-zebra .section-heading {
+  color: #fff000 !important;
+}
+
+body[data-theme="killbill"] .web-panel-hero .text-pink,
+body[data-theme="killbill"] .web-panel-zebra .text-pink,
+body[data-theme="killbill"] .card-hero .text-pink,
+body[data-theme="killbill"] .card-zebra .text-pink {
+  color: #f5d842 !important;
+}
+
+body[data-theme="killbill"] .balance-label {
+  background: #c8100c;
+  color: #ffffff;
+  border: none;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.08em;
+}
+
+/* Debit Card: Full Vibrant Yellow Kill Bill Katana Artwork */
+body[data-theme="killbill"] .web-bank-card {
+  background-color: #ffe000 !important;
+  background-image: url('assets/kb/kb_card_custom.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  border: 2px solid #0c0a08;
+  outline: none;
+  color: #0c0a08 !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+  padding: 16px 18px !important;
+}
+
+body[data-theme="killbill"] .web-bank-card > div {
+  position: relative;
+  z-index: 2;
+}
+
+body[data-theme="killbill"] .web-bank-card > div:nth-child(2) {
+  color: #0c0a08 !important;
+  text-shadow: 0 0 12px rgba(255, 224, 0, 0.95), 0 1px 0 rgba(255, 240, 120, 0.9);
+}
+
+body[data-theme="killbill"] .web-bank-card span {
+  color: #0c0a08 !important;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255, 224, 0, 0.95);
+}
+
+body[data-theme="killbill"] .web-bank-card span[style*="var(--hot-pink)"] {
+  background: #0c0a08;
+  color: #fff000 !important;
+  padding: 2px 8px;
+  text-shadow: none;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+body[data-theme="killbill"] .web-bank-card:hover {
+  transform: translateY(-2px);
+  border-color: #c8100c;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Savings Card: Clean Jet-Black Style (No Background Image) */
+body[data-theme="killbill"] .web-savings-card {
+  background: #171410 !important;
+  background-image: none !important;
+  border: 1.5px solid #fff000;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+body[data-theme="killbill"] .web-savings-card .tag-pill {
+  background: #c8100c !important;
+  color: #ffffff !important;
+  border-color: #c8100c !important;
+}
+
+body[data-theme="killbill"] .web-savings-card .text-pink {
+  color: #dfdac6 !important;
+}
+
+/* Ecosystem & Bento Cards — Sleek Jet-Black Cinema Tiles with Crimson Edge */
+body[data-theme="killbill"] .web-eco-card {
+  background: #0c0a08;
+  border: 1.5px solid #0c0a08;
+  border-left: 5px solid #c8100c;
+  color: #fff000;
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+body[data-theme="killbill"] .web-eco-card .text-pink {
+  color: #dfdac6 !important;
+}
+
+body[data-theme="killbill"] .web-eco-card:hover {
+  background: #c8100c;
+  color: #ffffff;
+  border-color: #0c0a08;
+  border-left-color: #fff000;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+body[data-theme="killbill"] .web-eco-card:hover .text-pink,
+body[data-theme="killbill"] .web-eco-card:hover span {
+  color: #fff000 !important;
+}
+
+body[data-theme="killbill"] .web-bento-card {
+  background: #faf6e8;
+  border: 2px solid #0c0a08;
+  border-top: 4px solid #0c0a08;
+  box-shadow: inset 0 3px 0 #c8100c, 0 10px 22px rgba(0, 0, 0, 0.14);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  color: #181612;
+}
+
+body[data-theme="killbill"] .web-bento-card:hover,
+body[data-theme="killbill"] .product-card:hover {
+  background: #0c0a08;
+  color: #fff000;
+  border-color: #0c0a08;
+  border-top-color: #c8100c;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+body[data-theme="killbill"] .web-bento-card:hover .text-pink,
+body[data-theme="killbill"] .product-card:hover .text-pink {
+  color: #dfdac6 !important;
+}
+
+body[data-theme="killbill"] .kawaii-icon,
+body[data-theme="killbill"] .emo-thumb {
+  border: 1.5px solid #0c0a08;
+  background: #ffffff;
+  padding: 0 !important;
+  object-fit: cover !important;
+}
+
+body[data-theme="killbill"] .tariff-car {
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  height: 58px;
+  background: transparent;
+}
+
+body[data-theme="killbill"] .tariff-card {
+  background: #faf6e8;
+  border: 1.5px solid #0c0a08;
+  color: #181612;
+}
+
+body[data-theme="killbill"] .tariff-card.active {
+  background: #fff000;
+  border: 2px solid #c8100c;
+  box-shadow: inset 0 3px 0 #c8100c;
+}
+
+/* =========================================================================
+   BUTTONS, INPUTS, CHIPS, TABS & TABLES
+   ========================================================================= */
+body[data-theme="killbill"] .btn-pink {
+  background: #c8100c;
+  color: #ffffff;
+  border: 1.5px solid #0c0a08;
+  font-family: 'Oswald', 'Golos Text', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+
+body[data-theme="killbill"] .btn-pink:hover {
+  background: #e01812;
+  transform: translateY(-1px);
+  filter: none;
+}
+
+body[data-theme="killbill"] .btn-dark,
+body[data-theme="killbill"] .pill-btn {
+  background: #0c0a08;
+  color: #fff000;
+  border: 1.5px solid #0c0a08;
+  font-family: 'Oswald', 'Golos Text', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+body[data-theme="killbill"] .btn-dark:hover,
+body[data-theme="killbill"] .pill-btn:hover {
+  background: #c8100c;
+  color: #ffffff;
+  border-color: #c8100c;
+}
+
+body[data-theme="killbill"] .tag-pill {
+  background: #0c0a08;
+  color: #fff000;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  border: 1px solid #0c0a08;
+}
+
+/* Folder-Tab Style Segmented Control (like CAST | CREW in Image 3) */
+body[data-theme="killbill"] .segmented {
+  background: #dfdac6;
+  border: 1px solid #aba48d;
+  padding: 2px;
+}
+
+body[data-theme="killbill"] .seg-btn {
+  color: #3f3a2e;
+  font-family: 'Oswald', 'Golos Text', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+body[data-theme="killbill"] .seg-btn.active {
+  background: #fdfbf2;
+  color: #c8100c;
+  border-top: 2px solid #c8100c;
+  box-shadow: none;
+}
+
+body[data-theme="killbill"] .chip,
+body[data-theme="killbill"] .web-subtab {
+  background: #dfdac6;
+  border: 1px solid #9f9882;
+  color: #181612;
+  font-family: 'Oswald', 'Golos Text', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+body[data-theme="killbill"] .chip.active,
+body[data-theme="killbill"] .web-subtab.active {
+  background: #fdfbf2;
+  border-color: #0c0a08;
+  border-top: 3px solid #c8100c;
+  color: #c8100c;
+  box-shadow: none;
+}
+
+body[data-theme="killbill"] .search-box,
+body[data-theme="killbill"] .form-field {
+  background: #ffffff;
+  border: 1.5px solid #9f9882;
+  color: #181612;
+}
+
+body[data-theme="killbill"] .search-box:focus-within,
+body[data-theme="killbill"] .form-field:focus {
+  border-color: #c8100c;
+}
+
+body[data-theme="killbill"] .search-box input,
+body[data-theme="killbill"] .form-field {
+  color: #181612;
+}
+
+body[data-theme="killbill"] .search-box input::placeholder,
+body[data-theme="killbill"] .form-field::placeholder {
+  color: #7c7461;
+}
+
+body[data-theme="killbill"] .web-table th {
+  font-family: 'JetBrains Mono', monospace;
+  color: #c8100c;
+  border-bottom: 2px solid #0c0a08;
+}
+
+body[data-theme="killbill"] .web-table td {
+  border-bottom: 1px solid #dfdac6;
+  color: #181612;
+}
+
+body[data-theme="killbill"] .web-table tbody tr:hover td {
+  background: rgba(255, 240, 0, 0.25);
+}
+
+/* =========================================================================
+   CHATS MESSENGER, MAPS, MARKETPLACE & MODALS
+   ========================================================================= */
+body[data-theme="killbill"] .web-messenger {
+  background: #fdfbf2;
+  border: 6px solid #dfdac6;
+  outline: 1.5px solid #0c0a08;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+body[data-theme="killbill"] .web-msg-sidebar {
+  border-right: 2px solid #dfdac6;
+  background: #f5f1e2;
+}
+
+body[data-theme="killbill"] .web-msg-thread.active {
+  background: #0c0a08;
+  color: #fff000;
+  border-left: 4px solid #c8100c;
+}
+
+body[data-theme="killbill"] .web-msg-thread.active .text-pink {
+  color: #dfdac6 !important;
+}
+
+body[data-theme="killbill"] .web-msg-pane {
+  background: #fdfbf2;
+}
+
+body[data-theme="killbill"] .web-msg-pane-head,
+body[data-theme="killbill"] .web-msg-pane-compose {
+  background: #f5f1e2;
+  border-color: #dfdac6;
+}
+
+body[data-theme="killbill"] .msg-in {
+  background: #ece7d5;
+  border: 1px solid #bfb8a2;
+  color: #181612;
+}
+
+body[data-theme="killbill"] .msg-out {
+  background: #0c0a08;
+  color: #fff000;
+  border: 1px solid #0c0a08;
+}
+
+body[data-theme="killbill"] .web-map-float-panel {
+  background: rgba(253, 251, 242, 0.96);
+  border: 5px solid #dfdac6;
+  outline: 1.5px solid #0c0a08;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.35);
+  color: #181612;
+}
+
+body[data-theme="killbill"] .leaflet-host .leaflet-tile-pane {
+  filter: grayscale(100%) contrast(1.16) sepia(0.32) hue-rotate(8deg) saturate(1.4);
+}
+
+body[data-theme="killbill"] .map-float-btn {
+  background: #0c0a08;
+  color: #fff000;
+  border: 1.5px solid #fff000;
+  border-radius: 0 !important;
+}
+
+body[data-theme="killbill"] .side-btn {
+  color: #181612;
+  border: 1px solid transparent;
+  font-family: 'Oswald', 'Golos Text', sans-serif;
+  text-transform: uppercase;
+}
+
+body[data-theme="killbill"] .side-btn.active {
+  background: #0c0a08;
+  color: #fff000;
+  border-left: 4px solid #c8100c;
+  box-shadow: none;
+}
+
+body[data-theme="killbill"] .web-assistant-shell {
+  background: #fdfbf2;
+  border: 6px solid #dfdac6;
+  outline: 1.5px solid #0c0a08;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+}
+
+body[data-theme="killbill"] .assistant-composer {
+  background: #f5f1e2;
+  border-top: 2px solid #dfdac6;
+}
+
+body[data-theme="killbill"] .modal-sheet {
+  background: #fdfbf2;
+  border: 6px solid #dfdac6;
+  border-top: 6px solid #c8100c;
+  outline: 1.5px solid #0c0a08;
+  color: #181612;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+body[data-theme="killbill"] .toast {
+  background: #0c0a08;
+  color: #fff000;
+  border: 2px solid #c8100c;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  font-family: 'Oswald', 'Golos Text', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* =========================================================================
+   MOBILE SHELL OVERRIDES IN KILL BILL THEME
+   ========================================================================= */
+body[data-theme="killbill"] .phone-frame {
+  background-color: #fff000 !important;
+  background-image: linear-gradient(
+    180deg,
+    #c63308 0%,
+    #dd6700 12%,
+    #f2ae00 28%,
+    #ffe500 54%,
+    #fff200 100%
+  ) !important;
+  border: 3px solid #0c0a08;
+  border-radius: 0 !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+body[data-theme="killbill"] .bottom-bar {
+  background: #0c0a08;
+  border-top: 3px solid #c8100c;
+}
+
+body[data-theme="killbill"] .bottom-bar .tab-btn {
+  color: #dfdac6;
+}
+
+body[data-theme="killbill"] .bottom-bar .tab-btn.active {
+  color: #fff000;
+}
+
+body[data-theme="killbill"] .assistant-fab {
+  background: #c8100c;
+  border: 2px solid #0c0a08;
+  border-radius: 0 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+body[data-theme="killbill"] .nav-header {
+  background: #fff000;
+  border-bottom: 2px solid #0c0a08;
+  color: #0c0a08;
+}
+
+body[data-theme="killbill"] .back-btn,
+body[data-theme="killbill"] .bell-btn {
+  background: #0c0a08;
+  border-color: #0c0a08;
+  color: #fff000;
+  border-radius: 0 !important;
+}
+
+body[data-theme="killbill"] .contact-avatar,
+body[data-theme="killbill"] .avatar-ring,
+body[data-theme="killbill"] .web-user-pill img,
+body[data-theme="killbill"] .assistant-avatar-lg,
+body[data-theme="killbill"] .assistant-avatar-sm {
+  border-radius: 50% !important;
+  border-color: #0c0a08;
+  background: #ffffff;
+  object-fit: cover;
+}
+
+body[data-theme="killbill"] .contact-item {
+  color: #181612;
+  font-weight: 600;
+}
+
+/* =========================================================================
+   COMPLETE ZERO-PINK PURGE IN KILL BILL THEME
+   Recolors every hardcoded pink inline style, SVG icon, map pin & hover glow
+   ========================================================================= */
+
+/* Taxi ETA banner ("Подача: 4 мин · ул. Мира, 19") */
+body[data-theme="killbill"] .taxi-eta-banner {
+  background: #0c0a08 !important;
+  color: #fff000 !important;
+  border: 1.5px solid #0c0a08 !important;
+  border-left: 4px solid #c8100c !important;
+  border-radius: 0 !important;
+  font-family: 'Oswald', 'Golos Text', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Any inline pink rgba(255,20,147,...) badges, cards, or borders */
+body[data-theme="killbill"] .tag-pill[style*="255,20,147"],
+body[data-theme="killbill"] .tag-pill[style*="255, 20, 147"] {
+  background: #c8100c !important;
+  color: #ffffff !important;
+  border-color: #0c0a08 !important;
+}
+
+body[data-theme="killbill"] .card[style*="255,20,147"],
+body[data-theme="killbill"] .card[style*="255, 20, 147"] {
+  background: #fff000 !important;
+  border-color: #0c0a08 !important;
+  color: #0c0a08 !important;
+}
+
+body[data-theme="killbill"] .accordion-menu[style*="255,20,147"] {
+  border-color: #0c0a08 !important;
+}
+
+/* Mobile Taxi floating ETA badge & progress segments */
+body[data-theme="killbill"] .map-viewport div[style*="var(--hot-pink)"] {
+  background: #0c0a08 !important;
+  color: #fff000 !important;
+  border: 2px solid #c8100c !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 0 !important;
+}
+
+body[data-theme="killbill"] .progress-segments span:nth-child(1) { background: #c8100c !important; }
+body[data-theme="killbill"] .progress-segments span:nth-child(2) { background: #e06a00 !important; }
+body[data-theme="killbill"] .progress-segments span:nth-child(3) { background: #0c0a08 !important; }
+body[data-theme="killbill"] .progress-segments span:nth-child(4) { background: #9f9882 !important; }
+
+/* All 27 inline SVG icons (Search, QR, Nav, Bus, Taxi, Fuel, Cart, Heart, Wrench, Med, Bell, etc.) */
+body[data-theme="killbill"] svg [fill="#ff1493"],
+body[data-theme="killbill"] svg [fill="#FF1493"] {
+  fill: #c8100c !important;
+}
+
+body[data-theme="killbill"] svg [stroke="#ff1493"],
+body[data-theme="killbill"] svg [stroke="#FF1493"] {
+  stroke: #c8100c !important;
+}
+
+body[data-theme="killbill"] svg [fill="#ff8bca"],
+body[data-theme="killbill"] svg [fill="#FF8BCA"],
+body[data-theme="killbill"] svg [fill="#ff99d6"],
+body[data-theme="killbill"] svg [fill="#FF99D6"] {
+  fill: #fff000 !important;
+}
+
+body[data-theme="killbill"] svg [stroke="#ff8bca"],
+body[data-theme="killbill"] svg [stroke="#FF8BCA"],
+body[data-theme="killbill"] svg [stroke="#ff99d6"],
+body[data-theme="killbill"] svg [stroke="#FF99D6"] {
+  stroke: #fff000 !important;
+}
+
+body[data-theme="killbill"] svg [fill="#2d1838"] {
+  fill: #0c0a08 !important;
+}
+
+/* Leaflet map markers & user dot (zero pink glow) */
+body[data-theme="killbill"] .emo-map-marker,
+body[data-theme="killbill"] .map-pin {
+  background: #c8100c !important;
+  color: #ffffff !important;
+  border: 2px solid #0c0a08 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55) !important;
+}
+
+body[data-theme="killbill"] .emo-map-marker.mine {
+  background: #fff000 !important;
+  color: #0c0a08 !important;
+  border: 2px solid #0c0a08 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65) !important;
+}
+
+body[data-theme="killbill"] .emo-map-marker.metro {
+  background: #0c0a08 !important;
+  border-color: #fff000 !important;
+  color: #fff000 !important;
+}
+
+body[data-theme="killbill"] .emo-user-marker,
+body[data-theme="killbill"] .map-user-dot {
+  background: #c8100c !important;
+  border: 3px solid #fff000 !important;
+  box-shadow: 0 0 14px rgba(200, 16, 12, 0.85) !important;
+}
+
+/* Active states, hovers, filter buttons, day pills, stars & hearts */
+body[data-theme="killbill"] .day-pill.active,
+body[data-theme="killbill"] .icon-filter-btn.active,
+body[data-theme="killbill"] .studio-fav-btn.active,
+body[data-theme="killbill"] .star-btn.active,
+body[data-theme="killbill"] .fav-heart-btn.active {
+  background: #c8100c !important;
+  border-color: #0c0a08 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+body[data-theme="killbill"] .day-pill.active .day-wd,
+body[data-theme="killbill"] .day-pill.active .day-num {
+  color: #fff000 !important;
+}
+
+body[data-theme="killbill"] .check-row.active {
+  background: #fff000 !important;
+  border-color: #0c0a08 !important;
+  color: #0c0a08 !important;
+}
+
+body[data-theme="killbill"] .thread-row:hover,
+body[data-theme="killbill"] .acc-header:hover {
+  background: rgba(255, 240, 0, 0.28) !important;
+}
+
+body[data-theme="killbill"] .tab-btn.active .tab-icon-box {
+  background: #c8100c !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+body[data-theme="killbill"] .tab-btn.active .tab-icon-img-wrap {
+  border-color: #fff000 !important;
+  box-shadow: none !important;
+}
+
+body[data-theme="killbill"] .assistant-fab:hover {
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55) !important;
+}
+
+body[data-theme="killbill"] .assistant-fab svg circle {
+  fill: #c8100c !important;
+}
+
+body[data-theme="killbill"] .store-badge {
+  background: #0c0a08 !important;
+  border-color: #0c0a08 !important;
+  color: #fff000 !important;
+}
+
+body[data-theme="killbill"] .fav-heart-btn {
+  background: #0c0a08 !important;
+  border-color: #0c0a08 !important;
+  color: #fff000 !important;
+}
+
+/* Theme Dropdown in Kill Bill Vol. 1 style */
+body[data-theme="killbill"] .web-header {
+  position: relative;
+  z-index: 700 !important;
+  overflow: visible !important;
+}
+
+body[data-theme="killbill"] .theme-dropdown-menu {
+  background: #0c0a08;
+  border: 2px solid #0c0a08;
+  border-top: 4px solid #c8100c;
+  border-radius: 0 !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+body[data-theme="killbill"] .theme-dropdown-item {
+  border-radius: 0 !important;
+  color: #fff000;
+  font-family: 'Oswald', 'Golos Text', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+body[data-theme="killbill"] .theme-dropdown-item:hover {
+  background: #c8100c;
+  border-color: #c8100c;
+  color: #ffffff;
+}
+
+body[data-theme="killbill"] .theme-dropdown-item.active {
+  background: #fff000;
+  border-color: #fff000;
+  color: #0c0a08;
+}
+
+body[data-theme="killbill"] .theme-dropdown-item.active .td-check {
+  color: #c8100c;
+}
+
+body[data-theme="killbill"] .td-swatch {
+  border-radius: 0 !important;
+  border-color: #ffffff;
+}
+
+body[data-theme="killbill"] .web-rail-right > .web-panel:first-child .between-acc-box {
+  background: #181510 !important;
+  border-color: #4a4232 !important;
+  color: #ffffff !important;
+}

@@ -1,0 +1,1387 @@
+/* =========================================================================
+   eBank — Mode Launcher Start Page & Desktop Web Portal Styles
+   Mode is controlled via body[data-mode="choose" | "web" | "mobile"].
+   ========================================================================= */
+
+.mode-launcher,
+.web-app {
+  display: none;
+}
+
+body[data-mode="choose"] .mode-launcher {
+  display: flex;
+}
+
+body[data-mode="choose"] .stage,
+body[data-mode="choose"] .web-app {
+  display: none !important;
+}
+
+body[data-mode="web"] .stage,
+body[data-mode="web"] .mode-launcher {
+  display: none !important;
+}
+
+body[data-mode="web"] .web-app {
+  display: flex;
+}
+
+body[data-mode="mobile"] .web-app,
+body[data-mode="mobile"] .mode-launcher {
+  display: none !important;
+}
+
+/* Keep mobile DOM flow 100% transparent to desktop helper wrappers */
+body[data-mode="mobile"] .web-home-grid,
+body[data-mode="mobile"] .home-sec,
+body[data-mode="mobile"] .web-two-col,
+body[data-mode="mobile"] .web-col,
+body[data-mode="mobile"] .web-cards-grid,
+body[data-mode="mobile"] .web-pd-grid,
+body[data-mode="mobile"] .web-pd-left,
+body[data-mode="mobile"] .web-pd-right {
+  display: contents;
+}
+
+/* Mobile Preview Top Switcher Bar (shown only when previewing Mobile on desktop > 780px) */
+.mobile-preview-bar {
+  display: none;
+}
+
+@media (min-width: 781px) {
+  body[data-mode="mobile"] .stage {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 24px;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  body[data-mode="mobile"] .phone-frame {
+    max-height: calc(100vh - 76px);
+  }
+
+  body[data-mode="mobile"] .mobile-preview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  body[data-mode="mobile"] .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 900;
+  }
+
+  body[data-mode="mobile"] .modal-sheet {
+    max-width: 390px;
+    border-radius: 22px;
+    border: 1.5px solid var(--hot-pink);
+  }
+
+  body[data-mode="mobile"] .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) translateY(-10px);
+    min-width: 260px;
+    max-width: 380px;
+    z-index: 950;
+  }
+
+  body[data-mode="mobile"] .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* =========================================================================
+   START PAGE: MODE LAUNCHER (Web vs Mobile)
+   ========================================================================= */
+.mode-launcher {
+  min-height: 100vh;
+  width: 100%;
+  flex-direction: column;
+  background-color: #0b0810;
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(255, 20, 147, 0.2) 0%, transparent 42%),
+    radial-gradient(circle at 82% 80%, rgba(255, 20, 147, 0.14) 0%, transparent 45%),
+    linear-gradient(rgba(10, 7, 14, 0.88), rgba(9, 6, 12, 0.95)),
+    url('assets/bg_grunge.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.launcher-inner {
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.launcher-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.launcher-logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.launcher-mascot-img {
+  height: 112px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+  flex-shrink: 0;
+}
+
+.launcher-logo-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 2px solid var(--hot-pink);
+  box-shadow: 0 0 28px rgba(255, 20, 147, 0.45);
+  mix-blend-mode: lighten;
+}
+
+.launcher-brand-title {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--white);
+}
+
+.launcher-brand-sub {
+  font-size: 15px;
+  color: var(--baby-pink);
+  max-width: 480px;
+}
+
+.launcher-cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.launcher-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.launcher-step-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--baby-pink);
+}
+
+.launcher-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-dark);
+}
+
+.launcher-swatch span {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.launcher-theme-card.active {
+  border-color: var(--hot-pink);
+  box-shadow: 0 0 24px rgba(255, 20, 147, 0.3);
+}
+
+.launcher-card {
+  text-align: left;
+  font-family: inherit;
+  color: var(--white);
+  background: rgba(22, 18, 28, 0.9);
+  border: 1.5px solid rgba(255, 20, 147, 0.32);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.launcher-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--hot-pink);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(255, 20, 147, 0.28);
+}
+
+.launcher-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.launcher-icon-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255, 20, 147, 0.15);
+  border: 1.5px solid rgba(255, 20, 147, 0.5);
+  color: var(--hot-pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.launcher-card-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.launcher-card-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--baby-pink);
+  flex: 1;
+}
+
+.launcher-card-cta {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--hot-pink);
+}
+
+@media (max-width: 700px) {
+  .launcher-cards {
+    grid-template-columns: 1fr;
+  }
+  .launcher-brand-title {
+    font-size: 28px;
+  }
+  .launcher-card {
+    padding: 22px;
+  }
+}
+
+/* Keep shared modal & toast working identically on mobile screens */
+@media (max-width: 780px) {
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+  }
+  .toast {
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top, 0px));
+    left: 16px;
+    right: 16px;
+  }
+}
+
+/* =========================================================================
+   WEB PORTAL STYLES (Active whenever body[data-mode="web"])
+   ========================================================================= */
+body[data-mode="web"] {
+  height: 100%;
+  overflow: hidden;
+  background: #09060c;
+}
+
+  /* =====================================================================
+     WEB APP SHELL & TOP NAVIGATION BAR
+     ===================================================================== */
+  .web-app {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #0b0810;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(255, 20, 147, 0.14) 0%, transparent 38%),
+      radial-gradient(circle at 88% 85%, rgba(255, 20, 147, 0.09) 0%, transparent 42%),
+      linear-gradient(rgba(10, 7, 14, 0.92), rgba(9, 6, 12, 0.96)),
+      url('assets/bg_grunge.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .web-checker-top {
+    height: 6px;
+    flex-shrink: 0;
+    background-color: #0b0810;
+    background-image:
+      linear-gradient(45deg, var(--hot-pink) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--hot-pink) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--hot-pink) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--hot-pink) 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  }
+
+  .web-header {
+    min-height: 66px;
+    flex-shrink: 0;
+    padding: 8px 24px;
+    background: rgba(15, 9, 19, 0.92);
+    border-bottom: 1px solid rgba(255, 20, 147, 0.25);
+    backdrop-filter: blur(16px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    z-index: 700;
+    overflow: visible;
+  }
+
+  .web-header-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .web-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .web-logo img {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1.5px solid var(--hot-pink);
+    mix-blend-mode: lighten;
+  }
+
+  .web-logo-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--hot-pink);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .web-logo-tag {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--baby-pink);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .web-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+
+  .web-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .web-nav-link {
+    position: relative;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #c9b8c5;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .web-nav-link:hover {
+    color: var(--white);
+    background: rgba(255, 20, 147, 0.12);
+    border-color: rgba(255, 20, 147, 0.28);
+  }
+
+  .web-nav-link.active {
+    color: #fff;
+    background: var(--hot-pink);
+    box-shadow: 0 0 14px rgba(255, 20, 147, 0.4);
+  }
+
+  .web-nav-pill-count {
+    background: var(--hot-pink);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .web-nav-link.active .web-nav-pill-count {
+    background: #fff;
+    color: var(--hot-pink);
+  }
+
+  .web-online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38f28b;
+    box-shadow: 0 0 8px rgba(56, 242, 139, 0.85);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .web-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .web-header-right .btn-pink,
+  .web-header-right .btn-dark {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .web-user-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px 4px 5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-dark);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.15s ease;
+  }
+
+  .web-user-pill:hover {
+    border-color: var(--hot-pink);
+  }
+
+  .web-user-pill img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--hot-pink);
+    flex-shrink: 0;
+  }
+
+  .web-user-meta {
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  /* Prevent any button text wrapping / collision across desktop web */
+  .web-app .btn-pink,
+  .web-app .btn-dark,
+  .web-app .btn-danger,
+  .web-app .pill-btn,
+  .web-app .tag-pill,
+  .web-app .chip,
+  .web-app .web-subtab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .web-app .row-center,
+  .web-app .row-between {
+    min-width: 0;
+  }
+
+  /* =====================================================================
+     MAIN SCROLL CONTAINER & SHARED WEB PRIMITIVES
+     ===================================================================== */
+  .web-main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 20, 147, 0.35) transparent;
+  }
+
+  .web-main::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  .web-main::-webkit-scrollbar-thumb {
+    background: rgba(255, 20, 147, 0.35);
+    border-radius: 99px;
+  }
+
+  .web-main.web-main--full {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .web-container {
+    width: 100%;
+    max-width: 1540px;
+    margin: 0 auto;
+    padding: 24px 28px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .web-page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .web-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--baby-pink);
+    margin-bottom: 6px;
+  }
+
+  .web-breadcrumbs button {
+    background: none;
+    border: none;
+    color: var(--baby-pink);
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .web-breadcrumbs button:hover {
+    color: var(--hot-pink);
+  }
+
+  .web-h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .web-panel {
+    background: rgba(22, 22, 28, 0.92);
+    border: 1px solid var(--border-dark);
+    border-radius: 20px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    backdrop-filter: blur(8px);
+  }
+
+  .web-panel-hero {
+    border: 1.5px solid var(--hot-pink);
+    background-image:
+      linear-gradient(135deg, rgba(16, 8, 18, 0.8) 0%, rgba(25, 8, 22, 0.72) 100%),
+      url('assets/bg_grunge.jpg');
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 12px 34px rgba(255, 20, 147, 0.14);
+  }
+
+  .web-panel-zebra {
+    border: 1.5px solid var(--hot-pink);
+    background-image:
+      linear-gradient(135deg, rgba(14, 7, 16, 0.76) 0%, rgba(28, 8, 24, 0.72) 100%),
+      url('assets/bg_zebra.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .web-subtabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .web-subtab {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-dark);
+    color: var(--baby-pink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+  }
+
+  .web-subtab:hover {
+    border-color: var(--hot-pink);
+    color: var(--white);
+  }
+
+  .web-subtab.active {
+    background: var(--hot-pink);
+    border-color: var(--hot-pink);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(255, 20, 147, 0.36);
+  }
+
+  /* =====================================================================
+     01. CLEAN 2-COLUMN WEB BANKING DASHBOARD (Spacious & Uncluttered)
+     Left: Balance, Cards, Top Services, Recent Ops | Right: Transfers & Bills
+     ===================================================================== */
+  .web-dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) 380px;
+    gap: 24px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .web-rail-right {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: sticky;
+    top: 20px;
+    min-width: 0;
+  }
+
+  .web-canvas {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  /* Realistic Horizontal Emo Bank Card */
+  .web-bank-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 186px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1.5px solid var(--hot-pink);
+    background-image:
+      linear-gradient(135deg, rgba(12, 6, 14, 0.65) 0%, rgba(45, 7, 32, 0.68) 100%),
+      url('assets/bg_zebra.jpg');
+    background-size: cover;
+    background-position: center;
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.55),
+      0 0 24px rgba(255, 20, 147, 0.22);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .web-bank-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 36px rgba(0, 0, 0, 0.65),
+      0 0 30px rgba(255, 20, 147, 0.36);
+  }
+
+  .web-card-chip {
+    width: 36px;
+    height: 26px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #f3d2e8 0%, #c68eb4 50%, #f7e4f1 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    opacity: 0.9;
+  }
+
+  .web-savings-card {
+    border-radius: 18px;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, #18141f 0%, #241022 100%);
+    border: 1px solid rgba(255, 20, 147, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .web-savings-card:hover {
+    border-color: var(--hot-pink);
+    transform: translateY(-1px);
+  }
+
+  /* Analytics Breakdown Grid */
+  .web-analytics-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .web-stat-box {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border-dark);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .web-stat-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  /* 8-Service Ecosystem Showcase Grid */
+  .web-eco-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 12px;
+  }
+
+  .web-eco-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-dark);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .web-eco-card:hover {
+    border-color: var(--hot-pink);
+    background: rgba(255, 20, 147, 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Desktop Banking Table */
+  .web-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .web-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-pink);
+    padding: 8px 12px 10px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .web-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 13px;
+    vertical-align: middle;
+  }
+
+  .web-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .web-table tbody tr:hover td {
+    background: rgba(255, 20, 147, 0.06);
+  }
+
+  /* =====================================================================
+     02. PAYMENTS WORKSPACE
+     ===================================================================== */
+  .web-pay-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .web-svc-pay-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* =====================================================================
+     03. SPLIT-PANE WEB MESSENGER (CHATS)
+     ===================================================================== */
+  .web-messenger {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    height: calc(100vh - 180px);
+    min-height: 520px;
+    background: rgba(20, 14, 24, 0.92);
+    border: 1px solid rgba(255, 20, 147, 0.3);
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .web-msg-sidebar {
+    border-right: 1px solid var(--border-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .web-msg-list {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .web-msg-thread {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: background 0.14s ease;
+  }
+
+  .web-msg-thread:hover {
+    background: rgba(255, 20, 147, 0.08);
+  }
+
+  .web-msg-thread.active {
+    background: rgba(255, 20, 147, 0.18);
+    border-left: 3px solid var(--hot-pink);
+  }
+
+  .web-msg-pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: rgba(12, 8, 16, 0.65);
+  }
+
+  .web-msg-pane-head {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .web-msg-pane-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .web-msg-pane-compose {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-dark);
+    display: flex;
+    gap: 10px;
+    background: rgba(18, 12, 22, 0.9);
+  }
+
+  /* =====================================================================
+     04. SERVICES BENTO PORTAL
+     ===================================================================== */
+  .web-bento-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .web-bento-card {
+    background: rgba(22, 22, 28, 0.92);
+    border: 1px solid var(--border-dark);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .web-bento-card:hover {
+    border-color: var(--hot-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(255, 20, 147, 0.16);
+  }
+
+  /* =====================================================================
+     05. FULL-BLEED INTERACTIVE MAPS & TAXI (FLOATING LEFT PANEL)
+     ===================================================================== */
+  .web-map-stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .web-map-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #08040a;
+  }
+
+  .web-map-float-panel {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    max-height: calc(100% - 40px);
+    width: min(390px, calc(100vw - 104px));
+    z-index: 600;
+    background: rgba(16, 9, 20, 0.92);
+    border: 1.5px solid rgba(255, 20, 147, 0.45);
+    border-radius: 22px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.72);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+  }
+
+  .web-taxi-float-panel {
+    bottom: auto;
+    max-height: calc(100% - 40px);
+  }
+
+  .web-map-controls-right {
+    position: absolute;
+    right: 24px;
+    top: 24px;
+    z-index: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .web-map-controls-right .map-float-btn {
+    position: static;
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  /* =====================================================================
+     09. MARKETPLACE E-COMMERCE STOREFRONT (SIDEBAR + GRID)
+     ===================================================================== */
+  .web-mp-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .web-mp-sidebar {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .web-mp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+    gap: 16px;
+  }
+
+  .web-mp-grid .product-card {
+    padding: 14px;
+    border-radius: 18px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .web-mp-grid .product-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--hot-pink);
+  }
+
+  .web-mp-grid .product-img-wrap {
+    height: 176px;
+    padding: 12px;
+  }
+
+  .web-pd-layout {
+    display: grid;
+    grid-template-columns: minmax(340px, 1fr) minmax(0, 1.25fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .web-pd-photo {
+    position: sticky;
+    top: 22px;
+    background: #ffffff;
+    border: 2px solid var(--hot-pink);
+    border-radius: 22px;
+    height: 420px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .web-pd-photo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* =====================================================================
+     ECOSYSTEM SUB-PAGES (SIDEBAR + CARDS GRID)
+     ===================================================================== */
+  .web-split-sidebar {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .web-cards-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .web-cat-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* Ecosystem subpage host (Fitness, Profi, Courses, Medicine) */
+  .web-eco-subpage-host {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .web-eco-subpage-host .nav-header {
+    display: none;
+  }
+
+  .web-eco-subpage-host .content-col {
+    padding: 0;
+    gap: 16px;
+  }
+
+  .web-eco-subpage-host .web-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+
+  .web-eco-subpage-host .grid-3 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .web-eco-subpage-host .chips-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .web-assistant-shell .nav-header {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .web-assistant-shell .back-btn {
+    display: none;
+  }
+
+  .web-assistant-shell .msg-bubble {
+    max-width: 68%;
+    font-size: 13px;
+    padding: 11px 15px;
+  }
+
+  /* =====================================================================
+     ASSISTANT DESKTOP WORKSPACE
+     ===================================================================== */
+  .web-assistant-shell {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    height: calc(100vh - 118px);
+    min-height: 520px;
+    background: rgba(18, 12, 22, 0.92);
+    border: 1.5px solid rgba(255, 20, 147, 0.38);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+/* =====================================================================
+   DESKTOP CENTERED MODAL & TOP-RIGHT TOAST (Web Mode Only)
+   ===================================================================== */
+body[data-mode="web"] .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 900;
+}
+
+body[data-mode="web"] .modal-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  border: 1.5px solid var(--hot-pink);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow:
+    0 0 36px rgba(255, 20, 147, 0.24),
+    0 24px 64px rgba(0, 0, 0, 0.8);
+}
+
+body[data-mode="web"] .modal-sheet .sheet-handle {
+  display: none;
+}
+
+body[data-mode="web"] .toast {
+  position: fixed;
+  top: 84px;
+  right: 28px;
+  left: auto;
+  max-width: 380px;
+  padding: 12px 18px;
+  font-size: 13px;
+  z-index: 950;
+}
+
+/* Compact Desktop Header for Laptop / Split-Screen Widths */
+@media (min-width: 781px) and (max-width: 1320px) {
+  .web-header {
+    padding: 8px 16px;
+    gap: 12px;
+  }
+
+  .web-logo-tag,
+  .web-user-meta {
+    display: none;
+  }
+
+  .web-user-pill {
+    padding: 4px;
+  }
+
+  .web-nav-link {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 781px) and (max-width: 1080px) {
+  .web-header-act-secondary {
+    display: none !important;
+  }
+}
+
+/* Tablet / Narrow Desktop Breakpoint */
+@media (min-width: 781px) and (max-width: 1020px) {
+  .web-dashboard,
+  .web-rail-right,
+  .web-pay-grid,
+  .web-cards-2,
+  .web-mp-layout,
+  .web-split-sidebar,
+  .web-pd-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .web-rail,
+  .web-rail-right,
+  .web-mp-sidebar,
+  .web-pd-photo {
+    position: static;
+  }
+
+  .web-eco-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .web-analytics-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .web-bento-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .web-cat-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .web-messenger {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+}
+
+/* =========================================================================
+   THEME DROPDOWN SWITCHER (EMO base; themed in killbill.css & classic.css)
+   ========================================================================= */
+.theme-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.theme-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-caret {
+  font-size: 11px;
+  opacity: 0.8;
+  transition: transform 0.15s ease;
+}
+
+.theme-dropdown.open .theme-caret {
+  transform: rotate(180deg);
+}
+
+.theme-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 196px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(18, 12, 24, 0.96);
+  border: 1.5px solid rgba(255, 20, 147, 0.45);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(14px);
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1200;
+}
+
+.theme-dropdown.open .theme-dropdown-menu {
+  display: flex;
+}
+
+.theme-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #f4e6f0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.theme-dropdown-item:hover {
+  background: rgba(255, 20, 147, 0.16);
+  border-color: rgba(255, 20, 147, 0.35);
+}
+
+.theme-dropdown-item.active {
+  background: rgba(255, 20, 147, 0.24);
+  border-color: var(--hot-pink);
+  color: #ffffff;
+}
+
+.td-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.td-check {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--hot-pink);
+  display: none;
+}
+
+.theme-dropdown-item.active .td-check {
+  display: inline;
+}
